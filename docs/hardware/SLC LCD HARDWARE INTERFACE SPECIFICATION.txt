@@ -1,0 +1,223 @@
+============================================================
+NOVATION REMOTE 25SL COMPACT
+LCD HARDWARE INTERFACE SPECIFICATION (FINAL ARCHIVAL TEXT)
+Derived from official Novation SysEx Reference
+============================================================
+DEVICE: Novation ReMOTE 25SL Compact
+DISPLAY: One LCD, logically 2 rows × 72 characters
+TOTAL CHARACTERS: 144
+AUTO-WRAP: NO (Compact does NOT wrap text automatically)
+CURSOR MUST BE MANUALLY POSITIONED
+CHARACTER SET: ASCII (00–7F)
+MAX TEXT PAYLOAD: 144 characters
+MAX TRACK NAME: 72 characters (one row)
+MAX PARAMETER NAME: 72 characters (one row)
+
+SECTION 1 — LCD GEOMETRY
+
+Rows: 2
+Columns per row: 72
+Column index range: 0–71
+Total characters: 144
+Auto-wrap: NO
+Scrolling: NO
+Partial-row wrap: NO
+Overflow behavior: Silent truncation
+
+SECTION 2 — AUTOMAP HEADER A (REQUIRED FOR LCD WRITES)
+
+SysEx header format:
+
+F0
+00 20 29        ; Novation Manufacturer ID
+03 03           ; Automap header
+12              ; Version (always 12h)
+00              ; Beta (always 00h)
+02              ; Template = Automap
+00              ; Spare
+CMD             ; Command byte (LCD = 02h)
+DATA...         ; Command-specific
+F7
+
+CMD values (from Novation document):
+01 = Online / Offline
+02 = LCD text
+03 = Globals → RAM
+04 = Prepare OS download
+05 = Request Globals upload
+06 = Globals → RAM + Flash
+07 = Request Template upload
+08 = Upload OS to PC
+
+SECTION 3 — LCD COMMAND (CMD = 02h)
+
+LCD subsystem is accessed via:
+
+CMD = 02h
+
+LCD data begins at byte 12.
+
+SECTION 4 — LCD SUB-COMMANDS (BYTE 12+)
+
+00 — End of text string (null terminator)
+01 — Cursor address (3 bytes total)
+02 — Clear operations (1–2 bytes)
+04 — Text string (04 + ASCII bytes + 00 terminator)
+F7 — End of SysEx
+
+SECTION 5 — CURSOR ADDRESS FORMAT (SUB-CMD = 01h)
+
+Format:
+01 <column> <row>
+
+Column range: 00–71
+
+Row codes:
+01 = Left-half top
+02 = Right-half top
+03 = Left-half bottom
+04 = Right-half bottom
+
+SECTION 6 — CLEAR COMMANDS (SUB-CMD = 02h)
+
+02 01 — Cursor blink (not implemented)
+02 02 — Clear entire top line
+02 03 — Clear entire bottom line
+02 04 — Clear entire display
+02 05 — Clear left display
+02 06 — Clear right display
+02 07 — Clear top-left
+02 08 — Clear bottom-left
+02 09 — Clear top-right
+02 10 nn — Clear nn characters from cursor
+
+SECTION 7 — TEXT WRITE FORMAT (SUB-CMD = 04h)
+
+Format:
+04 <ASCII bytes> 00
+
+Rules:
+Max characters: 144
+Charset: ASCII (00–7F)
+Terminator: 00h required
+Auto-wrap: NO
+Overflow: Truncated silently
+
+SECTION 8 — ONLINE / OFFLINE REQUIREMENT
+
+LCD writes only work when ONLINE.
+
+Go Online:
+F0 00 20 29 03 03 12 00 02 00 01 01 F7
+
+Go Offline:
+F0 00 20 29 03 03 12 00 02 00 01 00 F7
+
+SECTION 9 — EXAMPLE LCD MESSAGES
+
+Clear display:
+F0 00 20 29 03 03 12 00 02 00 02 02 04 F7
+
+Write “Hello” at column 0, top row:
+F0 00 20 29 03 03 12 00 02 00 02
+01 00 01
+04 48 65 6C 6C 6F 00
+F7
+
+Full example from Novation document:
+Clear display + write “CUBASE” on top and “ONLINE” on bottom:
+F0 00 20 29 03 03 12 00 02 00 02 02 04
+01 00 01 04 43 55 42 41 53 45 00
+01 00 03 04 4F 4E 4C 49 4E 45 00
+F7
+
+SECTION 10 — ASCII CHARACTER QUICK REFERENCE
+
+Space 20
+! 21
+" 22
+
+23
+% 25
+
+2B
+
+2D
+. 2E
+/ 2F
+0 30
+1 31
+2 32
+3 33
+4 34
+5 35
+6 36
+7 37
+8 38
+9 39
+: 3A
+? 3F
+@ 40
+A 41
+B 42
+C 43
+D 44
+E 45
+F 46
+G 47
+H 48
+I 49
+J 4A
+K 4B
+L 4C
+M 4D
+N 4E
+O 4F
+P 50
+Q 51
+R 52
+S 53
+T 54
+U 55
+V 56
+W 57
+X 58
+Y 59
+Z 5A
+[ 5B
+a 61
+b 62
+c 63
+d 64
+e 65
+f 66
+g 67
+h 68
+i 69
+k 6B
+l 6C
+m 6D
+n 6E
+
+SECTION 11 — AI-MODEL SUMMARY BLOCK
+
+DEVICE: Novation ReMOTE 25SL Compact
+LCD: 2 rows × 72 chars (0–71), total 144 chars
+AUTO-WRAP: NO
+HEADER: F0 00 20 29 03 03 12 00 02 00
+CMD: LCD = 02h
+SUBCMDS:
+00 = end
+01 = cursor (01 col row)
+02 = clear (02 xx)
+04 = text (04 ASCII... 00)
+ONLINE REQUIRED: 01 01
+TEXT LIMITS:
+Max LCD payload: 144 chars
+Max track name: 72 chars
+Max parameter name: 72 chars
+ROW CODES: 01=LH top, 02=RH top, 03=LH bottom, 04=RH bottom
+
+============================================================
+END OF FILE
+============================================================

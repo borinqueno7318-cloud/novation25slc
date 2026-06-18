@@ -1,0 +1,31 @@
+Novation ReMOTE SL compact Hardware (HW) CC table
+
+### CC Messages - CONFIRMED "Ground Truth" Template 38
+
+| CC# (Dec) | CC# (Hex) | Direction | Value | Function | Status | Port/Chan |
+|-----------|-----------|-----------|--------|----------|---------|-----------|
+| **ENCODERS (Relative: 65=CW, 63=CCW)** |
+| 64-71 | 40-47 | To PC | 63/65 | Bank A (Pan) - User Modified | **CONFIRMED** | 3/16 |
+| 92-99 | 5C-63 | To PC | 63/65 | Bank B (Sends) | **CONFIRMED** | 3/16 |
+| 16-23 | 10-17 | To PC | 63/65 | Bank C (Volume) | **CONFIRMED** | 3/16 |
+| 24-31 | 18-1F | To PC | 63/65 | Bank D (Macros) | **CONFIRMED** | 3/16 |
+| **BUTTONS (Momentary)** |
+| 32-39 | 20-27 | To PC | 00/01 | Bank B1 (Mute) | **CONFIRMED** | 3/16 |
+| 40-47 | 28-2F | To PC | 00/01 | Bank B2 (Solo) | **CONFIRMED** | 3/16 |
+| 48-55 | 30-37 | To PC | 00/01 | Bank B3 (Arm) | **CONFIRMED** | 3/16 |
+| 56-63 | 38-3F | To PC | 00/01 | Bank B4 (Device) | **CONFIRMED** | 3/16 |
+| **BANK SELECTORS** |
+| 81,83,85,106 | 51,53,55,6A | To PC | 00/01 | Encoder Banks A-D | **CONFIRMED** | 3/16 |
+| 80,82,86,87 | 50,52,56,57 | To PC | 00/01 | Button Banks B1-B4 | **CONFIRMED** | 3/16 |
+| **ROW SELECT BUTTONS** |
+| 90    | 5A    | To PC | 00/01 | Encoder/F1 Button | **CONFIRMED** | 3/16 |
+| 91    | 5B    | To PC | 00/01 | Buttons/F2 Button | **CONFIRMED** | 3/16 |
+| **TRANSPORT & NAVIGATION** |
+| 72-77 | 48-4D | To PC | 00/01 | Transport Suite | **CONFIRMED** | 3/16 |
+| 88,89 | 58,59 | To PC | 00/01 | Page Up/Down | **CONFIRMED** | 3/16 |
+| 84    | 54    | To PC | 00/01 | Pads Toggle Button | **CONFIRMED** | 3/16 |
+| **SPEED DIAL** |
+| 102   | 66    | To PC | 1/65  | Speed Dial Turn (1=CW, 65=CCW) | **CONFIRMED** | 3/1 |
+| 101   | 65    | To PC | 00/01 | Speed Dial Press | **CONFIRMED** | 3/1 |
+| **DRUM PADS (Notes, not CC)** |
+| N36-43| 24-2B | To PC | Vel   | Drum Pads 1-8 (MIDI Notes) | **CONFIRMED** | 1/1 |

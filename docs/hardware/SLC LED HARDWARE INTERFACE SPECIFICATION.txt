@@ -1,0 +1,166 @@
+Novation ReMOTE SL Compact — LED Hardware Interface Specification
+1. Overview
+The Novation ReMOTE SL Compact exposes nine controllable LEDs via MIDI Control Change (CC) messages on Channel 16.
+All LED control uses standard MIDI CC, not SysEx, once the device is in the correct template or Automap‑enabled state.
+
+This document defines the command format, LED ID map, value semantics, and operational constraints.
+
+2. LED Command Format
+2.1 Message Structure
+Code
+X1 X2  YY  ZZ
+2.2 Field Definitions
+Field	Meaning
+X1X2	MIDI Status Byte (Control Change on Channel 16)
+X1	0xB0 → Control Change message
+X2	0x0F → MIDI Channel 16 (0‑based index)
+YY	LED ID (hex)
+ZZ	LED Value (0x00 = OFF, 0x01 = ON)
+
+
+2.3 Example
+Code
+BF 51 01
+Meaning:
+
+BF → Control Change on Channel 16
+
+51 → LED ID for Button B1
+
+01 → LED ON
+
+3. LED Value Semantics
+Value	Meaning
+0x00	LED OFF
+0x01	LED ON
+
+
+The SL Compact LEDs are binary only (no blink, no brightness levels).
+
+4. LED ID Map (Authoritative)
+4.1 Button LEDs
+Button	Hex ID	Decimal
+B1	0x51	81
+B2	0x53	83
+B3	0x55	85
+B4	0x54	84
+B5	0x50	80
+B6	0x52	82
+B7	0x56	86
+B8	0x57	87
+
+
+4.2 Transport LED
+Function	Hex ID	Decimal
+REC	0x4C	76
+
+
+5. Complete LED Command Examples
+Turn B1 ON
+Code
+BF 51 01
+Turn B1 OFF
+Code
+BF 51 00
+Turn REC LED ON
+Code
+BF 4C 01
+Turn REC LED OFF
+Code
+BF 4C 00
+6. Operational Notes
+Only nine LEDs on the SL Compact are controllable via CC (B1–B8 + REC).
+
+Device must be in a template or mode that exposes LED CC control (e.g., Automap‑enabled).
+
+All LED commands must be sent to MIDI Channel 16 (status byte 0xBF).
+
+LED control is immediate and requires no SysEx framing once enabled.
+
+If you want, I can also produce:
+
+a Bitwig/Java interface class for these LEDs
+
+a C/C++ hardware driver spec
+
+a MIDI implementation chart
+
+a diagnostic test suite for verifying LED behavior
+
+Just tell me which direction you want to take next.
+
+Provide single text file for copy and paste
+Below is the single, clean, copy‑and‑paste‑ready text file you requested.
+No markup, no formatting artifacts — just a plain text specification.
+
+BEGIN FILE
+
+Novation ReMOTE SL Compact
+LED Hardware Interface Specification
+Single-File Text Version (Copy/Paste Ready)
+
+Overview
+The Novation ReMOTE SL Compact exposes nine controllable LEDs via MIDI Control Change (CC) messages on Channel 16. LED control is binary (ON/OFF) and requires no SysEx framing once the device is in the correct template or Automap-enabled state.
+
+LED Command Format
+Message Structure:
+X1 X2 YY ZZ
+
+Field Definitions:
+X1X2 = MIDI Status Byte (Control Change on Channel 16)
+X1 = 0xB0 (Control Change)
+X2 = 0x0F (Channel 16)
+YY = LED ID (hex)
+ZZ = LED Value (0x00 = OFF, 0x01 = ON)
+
+Example:
+BF 51 01
+Meaning:
+BF = Control Change on Channel 16
+51 = LED ID for Button B1
+01 = LED ON
+
+LED Value Semantics
+00 = LED OFF
+01 = LED ON
+
+LED ID Map (Authoritative)
+
+Button LEDs:
+B1 = 0x51 (81)
+B2 = 0x53 (83)
+B3 = 0x55 (85)
+B4 = 0x54 (84)
+B5 = 0x50 (80)
+B6 = 0x52 (82)
+B7 = 0x56 (86)
+B8 = 0x57 (87)
+
+Transport LED:
+REC = 0x4C (76)
+
+LED Command Examples
+
+Turn B1 ON:
+BF 51 01
+
+Turn B1 OFF:
+BF 51 00
+
+Turn REC LED ON:
+BF 4C 01
+
+Turn REC LED OFF:
+BF 4C 00
+
+Operational Notes
+
+Only nine LEDs (B1–B8 and REC) are controllable on the SL Compact.
+
+All LED commands must be sent to MIDI Channel 16 (status byte BF).
+
+LED control is immediate and requires no SysEx once the device is in the correct mode.
+
+LEDs support only binary states (no brightness levels or blinking).
+
+END FILE
